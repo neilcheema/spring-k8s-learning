@@ -8,6 +8,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Email;
 import lombok.Data;
 
 @Entity
@@ -18,9 +20,13 @@ public class Customer {
   @Id
   @GeneratedValue(strategy = GenerationType.UUID)
   private UUID CustomerId;
+  @NotBlank
   private String firstName;
+  @NotBlank
   private String lastName;
   @Column(unique = true)
+  @NotBlank
+  @Email
   private String email;
   private String phone;
   private String address;

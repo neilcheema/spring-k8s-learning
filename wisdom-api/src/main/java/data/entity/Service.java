@@ -9,6 +9,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.PositiveOrZero;
 import lombok.Data;
 
 @Entity
@@ -19,6 +22,9 @@ public class Service {
   @GeneratedValue(strategy = GenerationType.UUID)
   private UUID serviceId;
   @Column(unique = true)
+  @NotBlank
   private String name;
+  @NotNull
+  @PositiveOrZero
   private BigDecimal price;
 }
